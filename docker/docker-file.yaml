@@ -1,1 +1,5 @@
+FROM python3.13 
 
+copy . /data
+
+USER appuser

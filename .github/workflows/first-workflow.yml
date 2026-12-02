@@ -1,0 +1,33 @@
+
+name: First GitHub Actions Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  hello:
+    name: Hello DevOps
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Show greeting
+        run: echo "Hello from GitHub Actions!"
+
+      - name: Show repository information
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+
+      - name: Inspect runner
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Current directory:"
+          pwd
+          echo "Repository files:"
+          ls -la

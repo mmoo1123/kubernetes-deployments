@@ -1,0 +1,75 @@
+
+name: Variables and Secrets Lab
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Workflow-level environment variables
+env:
+  APP_NAME: devops-learning-app
+  APP_ENV: lab
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    # Job-level environment variable
+    env:
+      DEPLOY_REGION: eu-central-1
+
+    steps:
+      - name: Show environment variables
+        env:
+          # Step-level environment variable
+          STEP_MESSAGE: Hello from GitHub Actions
+
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Environment: $APP_ENV"
+          echo "Region: $DEPLOY_REGION"
+          echo "Message: $STEP_MESSAGE"
+
+      - name: Show GitHub contexts
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref }}"
+          echo "Commit: ${{ github.sha }}"
+          echo "Runner OS: ${{ runner.os }}"
+
+      - name: Read configuration variable
+        env:
+          APP_VERSION: ${{ vars.APP_VERSION }}
+
+        run: |
+          echo "Application version: $APP_VERSION"
+
+      - name: Check secret availability
+        env:
+          LAB_TOKEN: ${{ secrets.LAB_TOKEN }}
+
+        run: |
+          if [ -n "$LAB_TOKEN" ]; then
+            echo "LAB_TOKEN is configured"
+          else
+            echo "LAB_TOKEN is missing"
+            exit 1
+          fi
+
+      - name: Check GitHub token permissions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+        run: |
+          if [ -n "$GH_TOKEN" ]; then
+            echo "GITHUB_TOKEN is available"
+          else
+            echo "GITHUB_TOKEN is missing"
+            exit 1
+          fi

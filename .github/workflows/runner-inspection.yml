@@ -1,0 +1,58 @@
+
+name: Runner Inspection Lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    name: Inspect GitHub Runner
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Show operating system
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Architecture: $(uname -m)"
+          cat /etc/os-release
+
+      - name: Show user and hostname
+        run: |
+          echo "Current user:"
+          whoami
+
+          echo "User ID:"
+          id
+
+          echo "Hostname:"
+          hostname
+
+      - name: Show hardware resources
+        run: |
+          echo "CPU:"
+          nproc
+
+          echo "Memory:"
+          free -h
+
+          echo "Disk:"
+          df -h /
+
+      - name: Check available tools
+        run: |
+          for tool in git python3 docker; do
+            if command -v "$tool" >/dev/null 2>&1; then
+              echo "$tool is installed"
+              "$tool" --version || true
+            else
+              echo "$tool is not available"
+            fi
+          done
+
+      - name: Show working directory
+        run: |
+          echo "Current directory:"
+          pwd

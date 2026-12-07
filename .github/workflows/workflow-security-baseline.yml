@@ -1,0 +1,40 @@
+
+name: Workflow Security Baseline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+
+  workflow_dispatch:
+
+# هیچ دسترسی غیرضروری اعطا نکن
+permissions: {}
+
+jobs:
+  security-check:
+    name: Basic Security Check
+    runs-on: ubuntu-latest
+
+    # این Job هم به GitHub Token دسترسی نیاز ندارد
+    permissions: {}
+
+    steps:
+      - name: Check PR title safely
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+
+        run: |
+          echo "Workflow event: $GITHUB_EVENT_NAME"
+
+          if [[ "$PR_TITLE" == "release:"* ]]; then
+            echo "Release-style PR title detected"
+          else
+            echo "Regular PR title"
+          fi
+
+      - name: Finish security check
+        run: |
+          echo "No repository write permissions were granted."
